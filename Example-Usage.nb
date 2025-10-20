@@ -1,0 +1,246 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     10013,        238]
+NotebookOptionsPosition[      7988,        200]
+NotebookOutlinePosition[      8465,        218]
+CellTagsIndexPosition[      8422,        215]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["NHS England Regions", "Section",
+ CellChangeTimes->{{3.969957555921444*^9, 
+  3.9699575587808247`*^9}},ExpressionUUID->"75ba554a-19e8-fc49-8259-\
+f8f40c467b9f"],
+
+Cell[BoxData[
+ RowBox[{"SetDirectory", "[", 
+  RowBox[{"NotebookDirectory", "[", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9699426720000324`*^9, 3.969942684527725*^9}, {
+  3.9699573386874485`*^9, 3.969957343624319*^9}},
+ CellLabel->
+  "In[108]:=",ExpressionUUID->"17f23c43-d457-344e-99b3-09e9d5969321"],
+
+Cell[BoxData[
+ RowBox[{"Get", "[", "\"\<NHSRegionBoundaryData.wl\>\"", "]"}]], "Input",
+ CellChangeTimes->{{3.9699461463447742`*^9, 3.9699461518310776`*^9}},
+ CellLabel->
+  "In[119]:=",ExpressionUUID->"4e03a29d-fe21-df44-a69f-a483ff6a20bc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"regionData", "=", "\[IndentingNewLine]", 
+  RowBox[{"AssociationThread", "[", "\[IndentingNewLine]", 
+   RowBox[{"$NHSRegionNames", ",", "\[IndentingNewLine]", 
+    RowBox[{"Table", "[", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"RandomReal", "[", "]"}], ",", "\[IndentingNewLine]", 
+      RowBox[{"Length", "[", "$NHSRegionNames", "]"}]}], 
+     "\[IndentingNewLine]", "]"}]}], "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{3.969946141892252*^9, 3.969946168681801*^9}, {
+   3.9699572600370617`*^9, 3.969957308676029*^9}, 3.96995917700626*^9, {
+   3.9699779442134953`*^9, 3.9699780006317863`*^9}},
+ CellLabel->
+  "In[120]:=",ExpressionUUID->"84da88ab-c142-bc40-bb09-fbdd990b875c"],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"London\"\>", "\[Rule]", "0.6852334813643064`"}], ",", 
+   RowBox[{"\<\"South East\"\>", "\[Rule]", "0.18963047609129058`"}], ",", 
+   RowBox[{"\<\"South West\"\>", "\[Rule]", "0.5949541537300971`"}], ",", 
+   RowBox[{"\<\"Midlands\"\>", "\[Rule]", "0.33878340272939833`"}], ",", 
+   RowBox[{"\<\"North East and Yorkshire\"\>", "\[Rule]", 
+    "0.7607041967178552`"}], ",", 
+   RowBox[{"\<\"East of England\"\>", "\[Rule]", "0.8937602332004273`"}], ",", 
+   RowBox[{"\<\"North West\"\>", "\[Rule]", "0.34347122897464333`"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellChangeTimes->{3.9699780015624046`*^9, 3.9699780888751354`*^9, 
+  3.9699782171303253`*^9},
+ CellLabel->
+  "Out[120]=",ExpressionUUID->"8bbca6e4-df08-a849-84db-93fdead0e2cd"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"NHSRegionBoundaryAssoc", "[", "]"}]], "Input",
+ CellChangeTimes->{{3.9699780943912964`*^9, 3.969978097440378*^9}},
+ CellLabel->
+  "In[121]:=",ExpressionUUID->"9744f3d6-3d8a-a345-9cfc-d5ba0cd2102e"],
+
+Cell[BoxData[
+ RowBox[{"geoData", "=", 
+  RowBox[{"NHSRegionBoundaryData", "[", "regionData", "]"}]}]], "Input",
+ CellChangeTimes->{{3.9699780996831303`*^9, 3.969978101231037*^9}, 
+   3.969978230996214*^9},
+ CellLabel->
+  "In[122]:=",ExpressionUUID->"dabac527-d326-7f49-8157-baaef139da88"],
+
+Cell[BoxData[
+ RowBox[{"GeoRegionValuePlot", "[", "\[IndentingNewLine]", 
+  RowBox[{"geoData", ",", "\[IndentingNewLine]", 
+   RowBox[{"GeoRange", "->", 
+    RowBox[{"Entity", "[", 
+     RowBox[{"\"\<AdministrativeDivision\>\"", ",", 
+      RowBox[{"{", 
+       RowBox[{"\"\<England\>\"", ",", "\"\<UnitedKingdom\>\""}], "}"}]}], 
+     "]"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"BarLegend", "[", 
+     RowBox[{"Automatic", ",", 
+      RowBox[{"LegendLabel", "->", "\"\<Value\>\""}]}], "]"}]}]}], 
+  "\[IndentingNewLine]", "]"}]], "Input",
+ CellChangeTimes->{{3.969946141892252*^9, 3.969946168681801*^9}, {
+   3.9699572600370617`*^9, 3.969957308676029*^9}, 3.96995917700626*^9, {
+   3.969978245252716*^9, 
+   3.969978259444229*^9}},ExpressionUUID->"9681619d-bd94-be4a-a871-\
+e17efceb1e43"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["NHS England Integrated Care Boards (ICBs)", "Section",
+ CellChangeTimes->{{3.96995756162438*^9, 
+  3.9699575711502*^9}},ExpressionUUID->"e203bba5-9170-5d46-be18-5116d7139463"],
+
+Cell[BoxData[
+ RowBox[{"SetDirectory", "[", 
+  RowBox[{"NotebookDirectory", "[", "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9699426720000324`*^9, 3.969942684527725*^9}, {
+  3.9699573386874485`*^9, 3.969957343624319*^9}},
+ CellLabel->"In[94]:=",ExpressionUUID->"a50894a5-eef6-ee43-a6d5-600b02d2cbc8"],
+
+Cell[BoxData[
+ RowBox[{"Get", "[", "\"\<NHSIntegratedCareBoardBoundaryData.wl\>\"", 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.969958234626854*^9, 3.969958236976034*^9}},
+ CellLabel->"In[95]:=",ExpressionUUID->"03f347bd-0d70-5f42-b3e4-5e462ab3c962"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"assoc", "=", 
+   RowBox[{"ICBPolygonAssoc", "[", "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.969975293085846*^9, 3.969975295823559*^9}, {
+  3.969975457905325*^9, 3.969975461507683*^9}},
+ CellLabel->"In[96]:=",ExpressionUUID->"0e3987f7-9b04-394b-b38d-3e0ea586d5f8"],
+
+Cell[BoxData[
+ RowBox[{"RandomSample", "[", 
+  RowBox[{"assoc", ",", "3"}], "]"}]], "Input",
+ CellChangeTimes->{{3.969976271630028*^9, 3.969976272962776*^9}, {
+  3.969976424966284*^9, 3.969976426126959*^9}, {3.9699772520853233`*^9, 
+  3.969977262264332*^9}},
+ CellLabel->"In[98]:=",ExpressionUUID->"73193d72-9aae-a146-91ea-f11d2ead773f"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ICBData", "=", "\[IndentingNewLine]", 
+   RowBox[{"AssociationThread", "[", "\[IndentingNewLine]", 
+    RowBox[{"$ICBNames", ",", "\[IndentingNewLine]", 
+     RowBox[{"Table", "[", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"RandomReal", "[", "]"}], ",", "\[IndentingNewLine]", 
+       RowBox[{"Length", "[", "$ICBNames", "]"}]}], "\[IndentingNewLine]", 
+      "]"}]}], "\[IndentingNewLine]", "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9699589115822754`*^9, 3.969958952381216*^9}, {
+  3.9699591531804028`*^9, 3.969959185735914*^9}, {3.9699593739109917`*^9, 
+  3.969959376832073*^9}, {3.969960827899584*^9, 3.969960843669569*^9}},
+ CellLabel->"In[99]:=",ExpressionUUID->"74191880-75d9-2145-99b0-7dba64c01ddf"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"geoData", "=", 
+   RowBox[{"ICBBoundaryData", "[", "ICBData", "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.969963403840456*^9, 3.9699634128794117`*^9}, 
+   3.9699637672410297`*^9},
+ CellLabel->
+  "In[100]:=",ExpressionUUID->"1e3fc822-a35e-2540-bf94-2efe749ddf56"],
+
+Cell[BoxData[
+ RowBox[{"RandomSample", "[", 
+  RowBox[{"geoData", ",", "3"}], "]"}]], "Input",
+ CellChangeTimes->{{3.969976902142704*^9, 3.96997690604311*^9}},
+ CellLabel->
+  "In[106]:=",ExpressionUUID->"ab70104d-0139-8c46-8d55-bfbfe92c4d94"],
+
+Cell[BoxData[
+ RowBox[{"GeoRegionValuePlot", "[", "\[IndentingNewLine]", 
+  RowBox[{"geoData", ",", "\[IndentingNewLine]", 
+   RowBox[{"GeoRange", "->", 
+    RowBox[{"Entity", "[", 
+     RowBox[{"\"\<AdministrativeDivision\>\"", ",", 
+      RowBox[{"{", 
+       RowBox[{"\"\<England\>\"", ",", "\"\<UnitedKingdom\>\""}], "}"}]}], 
+     "]"}]}], ",", "\[IndentingNewLine]", 
+   RowBox[{"PlotLegends", "->", 
+    RowBox[{"BarLegend", "[", 
+     RowBox[{"Automatic", ",", 
+      RowBox[{"LegendLabel", "->", "\"\<Value\>\""}]}], "]"}]}]}], 
+  "\[IndentingNewLine]", "]"}]], "Input",
+ CellChangeTimes->{{3.969959196562525*^9, 3.9699592025190887`*^9}, 
+   3.9699594816687145`*^9, {3.969960731947977*^9, 3.9699607321013317`*^9}, {
+   3.969960907580305*^9, 3.9699609108475704`*^9}, {3.9699766234168797`*^9, 
+   3.9699766695756607`*^9}, {3.969976783188179*^9, 3.9699768247340126`*^9}, {
+   3.96997693622398*^9, 3.9699769371179123`*^9}},
+ CellLabel->
+  "In[107]:=",ExpressionUUID->"42b4f20c-f1af-7349-9457-24acaabbcca1"]
+}, Open  ]]
+},
+WindowSize->{1152, 651.6},
+WindowMargins->{{
+  Automatic, -5.399999999999864}, {-5.399999999999977, Automatic}},
+TaggingRules-><|"TryRealOnly" -> False|>,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"3a16496f-b469-c944-a93d-540ebc324a53"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 166, 3, 66, "Section",ExpressionUUID->"75ba554a-19e8-fc49-8259-f8f40c467b9f"],
+Cell[745, 27, 306, 6, 28, "Input",ExpressionUUID->"17f23c43-d457-344e-99b3-09e9d5969321"],
+Cell[1054, 35, 240, 4, 28, "Input",ExpressionUUID->"4e03a29d-fe21-df44-a69f-a483ff6a20bc"],
+Cell[CellGroupData[{
+Cell[1319, 43, 730, 13, 161, "Input",ExpressionUUID->"84da88ab-c142-bc40-bb09-fbdd990b875c"],
+Cell[2052, 58, 815, 15, 51, "Output",ExpressionUUID->"8bbca6e4-df08-a849-84db-93fdead0e2cd"]
+}, Open  ]],
+Cell[2882, 76, 221, 4, 28, "Input",ExpressionUUID->"9744f3d6-3d8a-a345-9cfc-d5ba0cd2102e"],
+Cell[3106, 82, 289, 6, 28, "Input",ExpressionUUID->"dabac527-d326-7f49-8157-baaef139da88"],
+Cell[3398, 90, 829, 18, 104, "Input",ExpressionUUID->"9681619d-bd94-be4a-a871-e17efceb1e43"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4264, 113, 181, 2, 66, "Section",ExpressionUUID->"e203bba5-9170-5d46-be18-5116d7139463"],
+Cell[4448, 117, 302, 5, 28, "Input",ExpressionUUID->"a50894a5-eef6-ee43-a6d5-600b02d2cbc8"],
+Cell[4753, 124, 248, 4, 28, "Input",ExpressionUUID->"03f347bd-0d70-5f42-b3e4-5e462ab3c962"],
+Cell[5004, 130, 303, 6, 28, "Input",ExpressionUUID->"0e3987f7-9b04-394b-b38d-3e0ea586d5f8"],
+Cell[5310, 138, 337, 6, 28, "Input",ExpressionUUID->"73193d72-9aae-a146-91ea-f11d2ead773f"],
+Cell[5650, 146, 759, 13, 161, "Input",ExpressionUUID->"74191880-75d9-2145-99b0-7dba64c01ddf"],
+Cell[6412, 161, 301, 7, 28, "Input",ExpressionUUID->"1e3fc822-a35e-2540-bf94-2efe749ddf56"],
+Cell[6716, 170, 242, 5, 28, "Input",ExpressionUUID->"ab70104d-0139-8c46-8d55-bfbfe92c4d94"],
+Cell[6961, 177, 1011, 20, 104, "Input",ExpressionUUID->"42b4f20c-f1af-7349-9457-24acaabbcca1"]
+}, Open  ]]
+}
+]
+*)
+
