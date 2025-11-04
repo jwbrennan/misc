@@ -4,14 +4,14 @@
 Download data as a .geojson file from this site: 
 https://www.data.gov.uk/dataset/3664f211-2655-45e1-9a9b-e21d5b76ba6c/nhs-england-regions-january-2024-boundaries-en-bgc
 *)
-Clear[$NHSRegionNames];
-$NHSRegionNames =
+Clear[importNHSRegionNames];
+importNHSRegionNames[fileName_String] :=
 Module[
 	{fc},
 	fc =
 	ImportString[
 		Import[
-			"NHS_England_Regions_January_2024_EN_BGC_-2250146019062849510.geojson",
+			fileName,
 			"String"
 		],
 		"RawJSON"
@@ -20,13 +20,13 @@ Module[
 ]
 
 Clear[NHSRegionBoundaryAssoc];
-NHSRegionBoundaryAssoc[] :=
+NHSRegionBoundaryAssoc[fileName_String] :=
 Module[
 	{fc, proj, polygonAssoc},
 	fc =
 	ImportString[
 		Import[
-			"NHS_England_Regions_January_2024_EN_BGC_-2250146019062849510.geojson",
+			fileName,
 			"String"
 		],
 		"RawJSON"
@@ -57,10 +57,10 @@ Module[
 ];
 
 Clear[NHSRegionBoundaryData];
-NHSRegionBoundaryData[assoc_]:= 
+NHSRegionBoundaryData[fileName_, assoc_]:= 
 Module[
 	{polygonAssoc, plotData},	
-	polygonAssoc = Association[NHSRegionBoundaryAssoc[]];
+	polygonAssoc = Association[NHSRegionBoundaryAssoc[fileName]];
 	plotData = 
 	KeyValueMap[
 		{name, geometry} |-> 

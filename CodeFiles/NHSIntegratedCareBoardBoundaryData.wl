@@ -5,19 +5,19 @@ Integrated Care Boards (April 2023) Boundaries EN BFE
 (* Click "Download" and download as a .geojson file. *)
 
 
-Clear[$ICBNames];
-$ICBNames = 
+Clear[importICBNames];
+importICBNames[fileName_String] := 
 Module[
 	{fc},
-	fc = ImportString[Import["Integrated_Care_Boards_April_2023_EN_BFE_-5609496246791735642.geojson", "String"], "RawJSON"];
+	fc = ImportString[Import[fileName, "String"], "RawJSON"];
 	fc["features"][[All, "properties", "ICB23NM"]]
 ];
 
 Clear[ICBPolygonAssoc];
-ICBPolygonAssoc[] :=
+ICBPolygonAssoc[fileName_String] :=
 Module[
 	{fc, coordAssoc, polygonAssoc},
-	fc = ImportString[Import["Integrated_Care_Boards_April_2023_EN_BFE_-5609496246791735642.geojson", "String"], "RawJSON"];
+	fc = ImportString[Import[fileName, "String"], "RawJSON"];
 	coordAssoc =
 	Association[
   		Map[
@@ -42,10 +42,10 @@ Module[
 ];
 
 Clear[ICBBoundaryData];
-ICBBoundaryData[assoc_] := 
+ICBBoundaryData[fileName_String, assoc_] := 
 Module[
 	{polygonAssoc, plotData},
-	polygonAssoc = ICBPolygonAssoc[];
+	polygonAssoc = ICBPolygonAssoc[fileName];
 	plotData = 
 	KeyValueMap[
 		{name, geometry} |-> 
