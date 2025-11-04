@@ -10,7 +10,7 @@ Module[
 	fc = 
 	ImportString[
 		Import[
-			fileName, 
+			FileNameJoin[{"RegionData", fileName}], 
 			"String"
 		],
 		"RawJSON"
@@ -26,7 +26,7 @@ Module[
 	fc =
 	ImportString[
 		Import[
-			fileName,
+			FileNameJoin[{"RegionData", fileName}],
 			"String"
 		],
 		"RawJSON"

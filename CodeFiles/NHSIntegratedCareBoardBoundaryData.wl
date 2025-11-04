@@ -9,7 +9,7 @@ Clear[importICBNames];
 importICBNames[fileName_String] := 
 Module[
 	{fc},
-	fc = ImportString[Import[fileName, "String"], "RawJSON"];
+	fc = ImportString[Import[FileNameJoin[{"RegionData", fileName}], "String"], "RawJSON"];
 	fc["features"][[All, "properties", "ICB23NM"]]
 ];
 
@@ -17,7 +17,7 @@ Clear[ICBPolygonAssoc];
 ICBPolygonAssoc[fileName_String] :=
 Module[
 	{fc, coordAssoc, polygonAssoc},
-	fc = ImportString[Import[fileName, "String"], "RawJSON"];
+	fc = ImportString[Import[FileNameJoin[{"RegionData", fileName}], "String"], "RawJSON"];
 	coordAssoc =
 	Association[
   		Map[

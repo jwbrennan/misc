@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     14465,        331]
-NotebookOptionsPosition[     11564,        282]
-NotebookOutlinePosition[     12041,        300]
-CellTagsIndexPosition[     11998,        297]
+NotebookDataLength[     16523,        371]
+NotebookOptionsPosition[     13208,        315]
+NotebookOutlinePosition[     13657,        332]
+CellTagsIndexPosition[     13614,        329]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -25,19 +25,44 @@ Cell["NHS England Regions", "Section",
   3.9699575587808247`*^9}},ExpressionUUID->"75ba554a-19e8-fc49-8259-\
 f8f40c467b9f"],
 
+Cell[CellGroupData[{
+
 Cell[BoxData[
  RowBox[{"SetDirectory", "[", 
   RowBox[{"NotebookDirectory", "[", "]"}], "]"}]], "Input",
  CellChangeTimes->{{3.9699426720000324`*^9, 3.969942684527725*^9}, {
   3.9699573386874485`*^9, 3.969957343624319*^9}},
- CellLabel->
-  "In[108]:=",ExpressionUUID->"17f23c43-d457-344e-99b3-09e9d5969321"],
+ CellLabel->"In[1]:=",ExpressionUUID->"17f23c43-d457-344e-99b3-09e9d5969321"],
+
+Cell[BoxData["\<\"C:\\\\Users\\\\josephb\\\\PersonalProjects\\\\misc\"\>"], \
+"Output",
+ CellChangeTimes->{3.9712664280940647`*^9},
+ CellLabel->"Out[1]=",ExpressionUUID->"13089385-6689-3140-bf58-8ce2ffd6cc5b"]
+}, Open  ]],
 
 Cell[BoxData[
- RowBox[{"Get", "[", "\"\<NHSRegionBoundaryData.wl\>\"", "]"}]], "Input",
- CellChangeTimes->{{3.9699461463447742`*^9, 3.9699461518310776`*^9}},
- CellLabel->
-  "In[119]:=",ExpressionUUID->"4e03a29d-fe21-df44-a69f-a483ff6a20bc"],
+ RowBox[{"Get", "[", "\"\<CodeFiles//NHSRegionBoundaryData.wl\>\"", 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9699461463447742`*^9, 3.9699461518310776`*^9}, {
+  3.9712664384213047`*^9, 3.9712664401241245`*^9}},
+ CellLabel->"In[3]:=",ExpressionUUID->"4e03a29d-fe21-df44-a69f-a483ff6a20bc"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+  "fileName", 
+   "=", "\"\<NHS_England_Regions_January_2024_EN_BGC_-2250146019062849510.\
+geojson\>\""}], ";"}]], "Input",
+ CellChangeTimes->{{3.9712664879668007`*^9, 3.9712664927128544`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"c564ce2b-8161-9e42-a3af-6b2b6608ab9c"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"$NHSRegionNames", "=", 
+   RowBox[{"importNHSRegionNames", "[", "fileName", "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9712664495538025`*^9, 3.9712664531998672`*^9}, {
+  3.971266497662451*^9, 3.971266504344412*^9}},
+ CellLabel->"In[9]:=",ExpressionUUID->"d0e34682-e11e-0643-81a5-23957db7ee1b"],
 
 Cell[BoxData[
  RowBox[{
@@ -52,23 +77,22 @@ Cell[BoxData[
   ";"}]], "Input",
  CellChangeTimes->{{3.969946141892252*^9, 3.969946168681801*^9}, {
    3.9699572600370617`*^9, 3.969957308676029*^9}, 3.96995917700626*^9, {
-   3.9699779442134953`*^9, 3.9699780006317863`*^9}, 
-   3.971247121836775*^9},ExpressionUUID->"84da88ab-c142-bc40-bb09-\
-fbdd990b875c"],
+   3.9699779442134953`*^9, 3.9699780006317863`*^9}, 3.971247121836775*^9},
+ CellLabel->"In[10]:=",ExpressionUUID->"84da88ab-c142-bc40-bb09-fbdd990b875c"],
 
 Cell[BoxData[
- RowBox[{"NHSRegionBoundaryAssoc", "[", "]"}]], "Input",
- CellChangeTimes->{{3.9699780943912964`*^9, 3.969978097440378*^9}},
- CellLabel->
-  "In[121]:=",ExpressionUUID->"9744f3d6-3d8a-a345-9cfc-d5ba0cd2102e"],
+ RowBox[{"NHSRegionBoundaryAssoc", "[", "fileName", "]"}]], "Input",
+ CellChangeTimes->{{3.9699780943912964`*^9, 3.969978097440378*^9}, {
+  3.9712665113428555`*^9, 3.971266512311016*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"9744f3d6-3d8a-a345-9cfc-d5ba0cd2102e"],
 
 Cell[BoxData[
  RowBox[{"geoData", "=", 
-  RowBox[{"NHSRegionBoundaryData", "[", "regionData", "]"}]}]], "Input",
+  RowBox[{"NHSRegionBoundaryData", "[", 
+   RowBox[{"fileName", ",", "regionData"}], "]"}]}]], "Input",
  CellChangeTimes->{{3.9699780996831303`*^9, 3.969978101231037*^9}, 
-   3.969978230996214*^9},
- CellLabel->
-  "In[122]:=",ExpressionUUID->"dabac527-d326-7f49-8157-baaef139da88"],
+   3.969978230996214*^9, {3.97126652121846*^9, 3.971266525877056*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"dabac527-d326-7f49-8157-baaef139da88"],
 
 Cell[BoxData[
  RowBox[{"GeoRegionValuePlot", "[", "\[IndentingNewLine]", 
@@ -86,9 +110,8 @@ Cell[BoxData[
   "\[IndentingNewLine]", "]"}]], "Input",
  CellChangeTimes->{{3.969946141892252*^9, 3.969946168681801*^9}, {
    3.9699572600370617`*^9, 3.969957308676029*^9}, 3.96995917700626*^9, {
-   3.969978245252716*^9, 
-   3.969978259444229*^9}},ExpressionUUID->"9681619d-bd94-be4a-a871-\
-e17efceb1e43"]
+   3.969978245252716*^9, 3.969978259444229*^9}},
+ CellLabel->"In[13]:=",ExpressionUUID->"9681619d-bd94-be4a-a871-e17efceb1e43"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -97,34 +120,44 @@ Cell["NHS England Integrated Care Boards (ICBs)", "Section",
  CellChangeTimes->{{3.96995756162438*^9, 
   3.9699575711502*^9}},ExpressionUUID->"e203bba5-9170-5d46-be18-5116d7139463"],
 
+Cell[CellGroupData[{
+
 Cell[BoxData[
  RowBox[{"SetDirectory", "[", 
   RowBox[{"NotebookDirectory", "[", "]"}], "]"}]], "Input",
  CellChangeTimes->{{3.9699426720000324`*^9, 3.969942684527725*^9}, {
   3.9699573386874485`*^9, 3.969957343624319*^9}},
- CellLabel->"In[94]:=",ExpressionUUID->"a50894a5-eef6-ee43-a6d5-600b02d2cbc8"],
+ CellLabel->"In[14]:=",ExpressionUUID->"a50894a5-eef6-ee43-a6d5-600b02d2cbc8"],
+
+Cell[BoxData["\<\"C:\\\\Users\\\\josephb\\\\PersonalProjects\\\\misc\"\>"], \
+"Output",
+ CellChangeTimes->{3.971266556260769*^9},
+ CellLabel->"Out[14]=",ExpressionUUID->"109c9f48-9b60-7a43-8b12-09ac07ad4a95"]
+}, Open  ]],
 
 Cell[BoxData[
- RowBox[{"Get", "[", "\"\<NHSIntegratedCareBoardBoundaryData.wl\>\"", 
+ RowBox[{"Get", 
+  "[", "\"\<CodeFiles//NHSIntegratedCareBoardBoundaryData.wl\>\"", 
   "]"}]], "Input",
- CellChangeTimes->{{3.969958234626854*^9, 3.969958236976034*^9}},
- CellLabel->"In[95]:=",ExpressionUUID->"03f347bd-0d70-5f42-b3e4-5e462ab3c962"],
+ CellChangeTimes->{{3.969958234626854*^9, 3.969958236976034*^9}, {
+  3.971266547049179*^9, 3.97126654873728*^9}},
+ CellLabel->"In[15]:=",ExpressionUUID->"03f347bd-0d70-5f42-b3e4-5e462ab3c962"],
 
 Cell[BoxData[
  RowBox[{
-  RowBox[{"assoc", "=", 
-   RowBox[{"ICBPolygonAssoc", "[", "]"}]}], ";"}]], "Input",
- CellChangeTimes->{{3.969975293085846*^9, 3.969975295823559*^9}, {
-  3.969975457905325*^9, 3.969975461507683*^9}},
- CellLabel->"In[96]:=",ExpressionUUID->"0e3987f7-9b04-394b-b38d-3e0ea586d5f8"],
+  RowBox[{
+  "fileName", 
+   "=", "\"\<Integrated_Care_Boards_April_2023_EN_BFE_-5609496246791735642.\
+geojson\>\""}], ";"}]], "Input",
+ CellChangeTimes->{{3.971266588342779*^9, 3.9712666012802525`*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"e4008ebd-8d34-d74d-a682-ac5331b1ce20"],
 
 Cell[BoxData[
- RowBox[{"RandomSample", "[", 
-  RowBox[{"assoc", ",", "3"}], "]"}]], "Input",
- CellChangeTimes->{{3.969976271630028*^9, 3.969976272962776*^9}, {
-  3.969976424966284*^9, 3.969976426126959*^9}, {3.9699772520853233`*^9, 
-  3.969977262264332*^9}},
- CellLabel->"In[98]:=",ExpressionUUID->"73193d72-9aae-a146-91ea-f11d2ead773f"],
+ RowBox[{
+  RowBox[{"$ICBNames", "=", 
+   RowBox[{"importICBNames", "[", "fileName", "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.9712665801517754`*^9, 3.9712666040044823`*^9}},
+ CellLabel->"In[18]:=",ExpressionUUID->"8bf2d835-536c-3648-80ca-f67301bac4fe"],
 
 Cell[BoxData[
  RowBox[{
@@ -139,23 +172,24 @@ Cell[BoxData[
  CellChangeTimes->{{3.9699589115822754`*^9, 3.969958952381216*^9}, {
   3.9699591531804028`*^9, 3.969959185735914*^9}, {3.9699593739109917`*^9, 
   3.969959376832073*^9}, {3.969960827899584*^9, 3.969960843669569*^9}},
- CellLabel->"In[99]:=",ExpressionUUID->"74191880-75d9-2145-99b0-7dba64c01ddf"],
+ CellLabel->"In[19]:=",ExpressionUUID->"74191880-75d9-2145-99b0-7dba64c01ddf"],
 
 Cell[BoxData[
  RowBox[{
-  RowBox[{"geoData", "=", 
-   RowBox[{"ICBBoundaryData", "[", "ICBData", "]"}]}], ";"}]], "Input",
- CellChangeTimes->{{3.969963403840456*^9, 3.9699634128794117`*^9}, 
-   3.9699637672410297`*^9},
- CellLabel->
-  "In[100]:=",ExpressionUUID->"1e3fc822-a35e-2540-bf94-2efe749ddf56"],
+  RowBox[{"polygonAssoc", "=", 
+   RowBox[{"ICBPolygonAssoc", "[", "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.969975293085846*^9, 3.969975295823559*^9}, {
+  3.969975457905325*^9, 3.969975461507683*^9}, {3.971266562058708*^9, 
+  3.9712665636794834`*^9}},
+ CellLabel->"In[16]:=",ExpressionUUID->"0e3987f7-9b04-394b-b38d-3e0ea586d5f8"],
 
 Cell[BoxData[
- RowBox[{"RandomSample", "[", 
-  RowBox[{"geoData", ",", "3"}], "]"}]], "Input",
- CellChangeTimes->{{3.969976902142704*^9, 3.96997690604311*^9}},
- CellLabel->
-  "In[106]:=",ExpressionUUID->"ab70104d-0139-8c46-8d55-bfbfe92c4d94"],
+ RowBox[{"geoData", "=", 
+  RowBox[{"ICBBoundaryData", "[", 
+   RowBox[{"fileName", ",", "ICBData"}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.969963403840456*^9, 3.9699634128794117`*^9}, 
+   3.9699637672410297`*^9, {3.9712666251297455`*^9, 3.9712666324012775`*^9}},
+ CellLabel->"In[21]:=",ExpressionUUID->"1e3fc822-a35e-2540-bf94-2efe749ddf56"],
 
 Cell[BoxData[
  RowBox[{"GeoRegionValuePlot", "[", "\[IndentingNewLine]", 
@@ -176,8 +210,7 @@ Cell[BoxData[
    3.969960907580305*^9, 3.9699609108475704`*^9}, {3.9699766234168797`*^9, 
    3.9699766695756607`*^9}, {3.969976783188179*^9, 3.9699768247340126`*^9}, {
    3.96997693622398*^9, 3.9699769371179123`*^9}},
- CellLabel->
-  "In[107]:=",ExpressionUUID->"42b4f20c-f1af-7349-9457-24acaabbcca1"]
+ CellLabel->"In[22]:=",ExpressionUUID->"42b4f20c-f1af-7349-9457-24acaabbcca1"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -194,20 +227,21 @@ Cell[BoxData[
   RowBox[{"NotebookDirectory", "[", "]"}], "]"}]], "Input",
  CellChangeTimes->{{3.9699426720000324`*^9, 3.969942684527725*^9}, {
   3.9699573386874485`*^9, 3.969957343624319*^9}},
- CellLabel->"In[23]:=",ExpressionUUID->"9df39de5-314a-7b44-aaaf-e627f03e1914"],
+ CellLabel->"In[28]:=",ExpressionUUID->"9df39de5-314a-7b44-aaaf-e627f03e1914"],
 
 Cell[BoxData["\<\"C:\\\\Users\\\\josephb\\\\PersonalProjects\\\\misc\"\>"], \
 "Output",
  CellChangeTimes->{3.971246032739767*^9, 3.971246213631872*^9, 
-  3.9712464958526382`*^9},
- CellLabel->"Out[23]=",ExpressionUUID->"ad561f45-3ff0-4844-8f50-642af771a099"]
+  3.9712464958526382`*^9, 3.971266753430134*^9, 3.9712668458572083`*^9},
+ CellLabel->"Out[28]=",ExpressionUUID->"1b1fdd52-4622-734d-96fd-735fd246e50e"]
 }, Open  ]],
 
 Cell[BoxData[
- RowBox[{"Get", "[", "\"\<LSOABoundaryData.wl\>\"", "]"}]], "Input",
+ RowBox[{"Get", "[", "\"\<CodeFiles//LSOABoundaryData.wl\>\"", "]"}]], "Input",
  CellChangeTimes->{{3.969958234626854*^9, 3.969958236976034*^9}, {
-  3.9712459883838367`*^9, 3.9712459892597027`*^9}},
- CellLabel->"In[24]:=",ExpressionUUID->"391cb6d0-ea6a-8349-bfca-28959b968fac"],
+  3.9712459883838367`*^9, 3.9712459892597027`*^9}, {3.971266757329998*^9, 
+  3.97126675906114*^9}},
+ CellLabel->"In[29]:=",ExpressionUUID->"391cb6d0-ea6a-8349-bfca-28959b968fac"],
 
 Cell[BoxData[
  RowBox[{
@@ -217,24 +251,23 @@ Cell[BoxData[
 V4_-7066230410547080752.geojson\>\""}], ";"}]], "Input",
  CellChangeTimes->{{3.9712461608100758`*^9, 3.9712461668769455`*^9}, {
   3.9712463679799747`*^9, 3.971246368211733*^9}},
- CellLabel->"In[25]:=",ExpressionUUID->"ac912a87-602b-1549-94ff-9427ec99fcd9"],
+ CellLabel->"In[30]:=",ExpressionUUID->"ac912a87-602b-1549-94ff-9427ec99fcd9"],
 
 Cell[BoxData[
  RowBox[{"$LSOANames", "=", 
   RowBox[{"importLSOANames", "[", "fileName", "]"}]}]], "Input",
  CellChangeTimes->{{3.9712461724825344`*^9, 3.9712461838889446`*^9}, 
    3.9712462198883533`*^9},
- CellLabel->"In[26]:=",ExpressionUUID->"915c553d-47d9-0441-a7ac-e9cd1af40bbf"],
+ CellLabel->"In[31]:=",ExpressionUUID->"915c553d-47d9-0441-a7ac-e9cd1af40bbf"],
 
 Cell[BoxData[
- RowBox[{
-  RowBox[{"polygonAssoc", "=", 
-   RowBox[{"LSOAPolygonAssoc", "[", "fileName", "]"}]}], ";"}]], "Input",
+ RowBox[{"polygonAssoc", "=", 
+  RowBox[{"LSOAPolygonAssoc", "[", "fileName", "]"}]}]], "Input",
  CellChangeTimes->{{3.969975293085846*^9, 3.969975295823559*^9}, {
    3.969975457905325*^9, 3.969975461507683*^9}, {3.971246040585861*^9, 
    3.9712460485919323`*^9}, {3.9712461883005104`*^9, 3.9712461892424736`*^9}, 
-   3.971246249296629*^9, 3.9712462973791676`*^9},
- CellLabel->"In[27]:=",ExpressionUUID->"1cdc00e0-1626-fa4e-a759-c47d28c7ba98"],
+   3.971246249296629*^9, 3.9712462973791676`*^9, 3.9712668625153675`*^9},
+ CellLabel->"In[33]:=",ExpressionUUID->"1cdc00e0-1626-fa4e-a759-c47d28c7ba98"],
 
 Cell[BoxData[
  RowBox[{
@@ -250,7 +283,7 @@ Cell[BoxData[
   3.9699591531804028`*^9, 3.969959185735914*^9}, {3.9699593739109917`*^9, 
   3.969959376832073*^9}, {3.969960827899584*^9, 3.969960843669569*^9}, {
   3.971246383687813*^9, 3.97124639646616*^9}},
- CellLabel->"In[30]:=",ExpressionUUID->"407a6764-ed41-8147-80a2-d092fb8278ac"],
+ CellLabel->"In[34]:=",ExpressionUUID->"407a6764-ed41-8147-80a2-d092fb8278ac"],
 
 Cell[BoxData[
  RowBox[{
@@ -259,7 +292,7 @@ Cell[BoxData[
     RowBox[{"fileName", ",", "lsoaData"}], "]"}]}], ";"}]], "Input",
  CellChangeTimes->{{3.969963403840456*^9, 3.9699634128794117`*^9}, 
    3.9699637672410297`*^9, {3.971246403126423*^9, 3.9712464234666767`*^9}},
- CellLabel->"In[31]:=",ExpressionUUID->"92318435-69af-ec40-8998-0942b73fb373"],
+ CellLabel->"In[35]:=",ExpressionUUID->"92318435-69af-ec40-8998-0942b73fb373"],
 
 Cell[BoxData[
  RowBox[{"GeoRegionValuePlot", "[", "\[IndentingNewLine]", 
@@ -277,12 +310,11 @@ Cell[BoxData[
    3.9699766695756607`*^9}, {3.969976783188179*^9, 3.9699768247340126`*^9}, {
    3.96997693622398*^9, 3.9699769371179123`*^9}, {3.971246523367628*^9, 
    3.971246548814499*^9}, {3.971246594668083*^9, 3.9712465950723114`*^9}},
- CellLabel->"In[34]:=",ExpressionUUID->"86ae73df-8d93-ac42-9cc2-c7672d022926"]
+ CellLabel->"In[37]:=",ExpressionUUID->"86ae73df-8d93-ac42-9cc2-c7672d022926"]
 }, Open  ]]
 },
-WindowSize->{1152, 651.6},
-WindowMargins->{{
-  Automatic, -5.399999999999864}, {-5.399999999999977, Automatic}},
+WindowSize->{1140, 645},
+WindowMargins->{{Automatic, -1329.75}, {35.25, Automatic}},
 TaggingRules-><|"TryRealOnly" -> False|>,
 FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
 StyleDefinitions->"Default.nb",
@@ -301,37 +333,45 @@ CellTagsIndex->{}
 Notebook[{
 Cell[CellGroupData[{
 Cell[576, 22, 166, 3, 66, "Section",ExpressionUUID->"75ba554a-19e8-fc49-8259-f8f40c467b9f"],
-Cell[745, 27, 306, 6, 28, "Input",ExpressionUUID->"17f23c43-d457-344e-99b3-09e9d5969321"],
-Cell[1054, 35, 240, 4, 28, "Input",ExpressionUUID->"4e03a29d-fe21-df44-a69f-a483ff6a20bc"],
-Cell[1297, 41, 758, 15, 161, "Input",ExpressionUUID->"84da88ab-c142-bc40-bb09-fbdd990b875c"],
-Cell[2058, 58, 221, 4, 28, "Input",ExpressionUUID->"9744f3d6-3d8a-a345-9cfc-d5ba0cd2102e"],
-Cell[2282, 64, 289, 6, 28, "Input",ExpressionUUID->"dabac527-d326-7f49-8157-baaef139da88"],
-Cell[2574, 72, 829, 18, 104, "Input",ExpressionUUID->"9681619d-bd94-be4a-a871-e17efceb1e43"]
+Cell[CellGroupData[{
+Cell[767, 29, 301, 5, 28, "Input",ExpressionUUID->"17f23c43-d457-344e-99b3-09e9d5969321"],
+Cell[1071, 36, 209, 3, 32, "Output",ExpressionUUID->"13089385-6689-3140-bf58-8ce2ffd6cc5b"]
+}, Open  ]],
+Cell[1295, 42, 302, 5, 28, "Input",ExpressionUUID->"4e03a29d-fe21-df44-a69f-a483ff6a20bc"],
+Cell[1600, 49, 306, 7, 28, "Input",ExpressionUUID->"c564ce2b-8161-9e42-a3af-6b2b6608ab9c"],
+Cell[1909, 58, 333, 6, 28, "Input",ExpressionUUID->"d0e34682-e11e-0643-81a5-23957db7ee1b"],
+Cell[2245, 66, 776, 14, 161, "Input",ExpressionUUID->"84da88ab-c142-bc40-bb09-fbdd990b875c"],
+Cell[3024, 82, 280, 4, 28, "Input",ExpressionUUID->"9744f3d6-3d8a-a345-9cfc-d5ba0cd2102e"],
+Cell[3307, 88, 361, 6, 28, "Input",ExpressionUUID->"dabac527-d326-7f49-8157-baaef139da88"],
+Cell[3671, 96, 847, 17, 104, "Input",ExpressionUUID->"9681619d-bd94-be4a-a871-e17efceb1e43"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[3440, 95, 181, 2, 66, "Section",ExpressionUUID->"e203bba5-9170-5d46-be18-5116d7139463"],
-Cell[3624, 99, 302, 5, 28, "Input",ExpressionUUID->"a50894a5-eef6-ee43-a6d5-600b02d2cbc8"],
-Cell[3929, 106, 248, 4, 28, "Input",ExpressionUUID->"03f347bd-0d70-5f42-b3e4-5e462ab3c962"],
-Cell[4180, 112, 303, 6, 28, "Input",ExpressionUUID->"0e3987f7-9b04-394b-b38d-3e0ea586d5f8"],
-Cell[4486, 120, 337, 6, 28, "Input",ExpressionUUID->"73193d72-9aae-a146-91ea-f11d2ead773f"],
-Cell[4826, 128, 759, 13, 161, "Input",ExpressionUUID->"74191880-75d9-2145-99b0-7dba64c01ddf"],
-Cell[5588, 143, 301, 7, 28, "Input",ExpressionUUID->"1e3fc822-a35e-2540-bf94-2efe749ddf56"],
-Cell[5892, 152, 242, 5, 28, "Input",ExpressionUUID->"ab70104d-0139-8c46-8d55-bfbfe92c4d94"],
-Cell[6137, 159, 1011, 20, 104, "Input",ExpressionUUID->"42b4f20c-f1af-7349-9457-24acaabbcca1"]
+Cell[4555, 118, 181, 2, 66, "Section",ExpressionUUID->"e203bba5-9170-5d46-be18-5116d7139463"],
+Cell[CellGroupData[{
+Cell[4761, 124, 302, 5, 28, "Input",ExpressionUUID->"a50894a5-eef6-ee43-a6d5-600b02d2cbc8"],
+Cell[5066, 131, 208, 3, 32, "Output",ExpressionUUID->"109c9f48-9b60-7a43-8b12-09ac07ad4a95"]
+}, Open  ]],
+Cell[5289, 137, 310, 6, 28, "Input",ExpressionUUID->"03f347bd-0d70-5f42-b3e4-5e462ab3c962"],
+Cell[5602, 145, 306, 7, 28, "Input",ExpressionUUID->"e4008ebd-8d34-d74d-a682-ac5331b1ce20"],
+Cell[5911, 154, 273, 5, 28, "Input",ExpressionUUID->"8bf2d835-536c-3648-80ca-f67301bac4fe"],
+Cell[6187, 161, 759, 13, 161, "Input",ExpressionUUID->"74191880-75d9-2145-99b0-7dba64c01ddf"],
+Cell[6949, 176, 361, 7, 28, "Input",ExpressionUUID->"0e3987f7-9b04-394b-b38d-3e0ea586d5f8"],
+Cell[7313, 185, 359, 6, 28, "Input",ExpressionUUID->"1e3fc822-a35e-2540-bf94-2efe749ddf56"],
+Cell[7675, 193, 1007, 19, 104, "Input",ExpressionUUID->"42b4f20c-f1af-7349-9457-24acaabbcca1"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[7185, 184, 185, 3, 66, "Section",ExpressionUUID->"08f2f9c1-adfe-db4e-85ff-510714ad296d"],
+Cell[8719, 217, 185, 3, 66, "Section",ExpressionUUID->"08f2f9c1-adfe-db4e-85ff-510714ad296d"],
 Cell[CellGroupData[{
-Cell[7395, 191, 302, 5, 28, "Input",ExpressionUUID->"9df39de5-314a-7b44-aaaf-e627f03e1914"],
-Cell[7700, 198, 257, 4, 32, "Output",ExpressionUUID->"ad561f45-3ff0-4844-8f50-642af771a099"]
+Cell[8929, 224, 302, 5, 28, "Input",ExpressionUUID->"9df39de5-314a-7b44-aaaf-e627f03e1914"],
+Cell[9234, 231, 303, 4, 32, "Output",ExpressionUUID->"1b1fdd52-4622-734d-96fd-735fd246e50e"]
 }, Open  ]],
-Cell[7972, 205, 280, 4, 28, "Input",ExpressionUUID->"391cb6d0-ea6a-8349-bfca-28959b968fac"],
-Cell[8255, 211, 384, 8, 28, "Input",ExpressionUUID->"ac912a87-602b-1549-94ff-9427ec99fcd9"],
-Cell[8642, 221, 284, 5, 28, "Input",ExpressionUUID->"915c553d-47d9-0441-a7ac-e9cd1af40bbf"],
-Cell[8929, 228, 476, 8, 28, "Input",ExpressionUUID->"1cdc00e0-1626-fa4e-a759-c47d28c7ba98"],
-Cell[9408, 238, 810, 14, 161, "Input",ExpressionUUID->"407a6764-ed41-8147-80a2-d092fb8278ac"],
-Cell[10221, 254, 379, 7, 28, "Input",ExpressionUUID->"92318435-69af-ec40-8998-0942b73fb373"],
-Cell[10603, 263, 945, 16, 104, "Input",ExpressionUUID->"86ae73df-8d93-ac42-9cc2-c7672d022926"]
+Cell[9552, 238, 339, 5, 28, "Input",ExpressionUUID->"391cb6d0-ea6a-8349-bfca-28959b968fac"],
+Cell[9894, 245, 384, 8, 28, "Input",ExpressionUUID->"ac912a87-602b-1549-94ff-9427ec99fcd9"],
+Cell[10281, 255, 284, 5, 28, "Input",ExpressionUUID->"915c553d-47d9-0441-a7ac-e9cd1af40bbf"],
+Cell[10568, 262, 481, 7, 28, "Input",ExpressionUUID->"1cdc00e0-1626-fa4e-a759-c47d28c7ba98"],
+Cell[11052, 271, 810, 14, 161, "Input",ExpressionUUID->"407a6764-ed41-8147-80a2-d092fb8278ac"],
+Cell[11865, 287, 379, 7, 28, "Input",ExpressionUUID->"92318435-69af-ec40-8998-0942b73fb373"],
+Cell[12247, 296, 945, 16, 104, "Input",ExpressionUUID->"86ae73df-8d93-ac42-9cc2-c7672d022926"]
 }, Open  ]]
 }
 ]
