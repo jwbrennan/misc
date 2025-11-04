@@ -3,14 +3,14 @@ Go to this site: https://geoportal.statistics.gov.uk/datasets/ons::lower-layer-s
 Choose some filters and  download as a .geojson file. 
 *)
 
-Clear[$LSOANames];
-$LSOANames = 
+Clear[importLSOANames];
+importLSOANames[fileName_String] := 
 Module[
 	{fc}, 
 	fc = 
 	ImportString[
 		Import[
-			"Lower_layer_Super_Output_Areas_December_2021_Boundaries_EW_BFC_V10_8887955849382242326.geojson", 
+			fileName, 
 			"String"
 		],
 		"RawJSON"
@@ -20,13 +20,13 @@ Module[
 
 (* Generate an association of LSOAs to GeoPolygons. *)
 Clear[LSOAPolygonAssoc];
-LSOAPolygonAssoc[] :=
+LSOAPolygonAssoc[fileName_String] :=
 Module[
 	{fc, coordAssoc, polygonAssoc},
 	fc =
 	ImportString[
 		Import[
-			"Lower_layer_Super_Output_Areas_December_2021_Boundaries_EW_BFC_V10_8887955849382242326.geojson",
+			fileName,
 			"String"
 		],
 		"RawJSON"
@@ -55,10 +55,10 @@ Module[
 
 
 Clear[LSOABoundaryData];
-LSOABoundaryData[assoc_] := 
+LSOABoundaryData[fileName_, assoc_] := 
 Module[
 	{polygonAssoc, plotData},
-	polygonAssoc = LSOAPolygonAssoc[];
+	polygonAssoc = LSOAPolygonAssoc[fileName];
 	plotData = 
 	KeyValueMap[
 		{name, geometry} |-> 
