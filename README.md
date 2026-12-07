@@ -1,7 +1,10 @@
 Useful code snippets used in personal/work projects.  
 
-## United Kingdom Integrated Care Boards (ICBs)
-![ICB Map](Graphics/ICBs.png)
+## Bar Chart Race of Exoplanet Discovery Methods
+![Exoplanet Race](outputs/exoplanet-bar-chart-race.gif)
 
-## United Kingdom Lower layer Super Output Areas (LSOAs)
-![LSOA Map](Graphics/LSOAs.png)
+## United Kingdom Integrated Care Boards (ICBs)
+![ICB Map](outputs/ICBs.png)
+
+## United Kingdom Lower Layer Super Output Areas (LSOAs)
+![LSOA Map](outputs/LSOAs.png)
